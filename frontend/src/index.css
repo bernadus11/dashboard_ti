@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* ============================================================
+   index.css - DEPRECATED
+   
+   All styles have been migrated to modular CSS files in /styles/:
+   - global.css (variables, animations, base styles)
+   - auth.css (authentication pages)
+   - layout.css (sidebar, topbar, layout)
+   - components.css (cards, badges, buttons, modals)
+   - forms.css (form inputs, filters)
+   - table.css (tables, pagination, data displays)
+   - utilities.css (responsive, helpers)
+   
+   Imports are in: main.jsx
+   ============================================================ */

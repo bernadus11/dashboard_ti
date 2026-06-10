@@ -1,0 +1,108 @@
+/* ============================================================
+   Utilities & States
+   ============================================================ */
+
+/* ─── Placeholder & Help ─── */
+.placeholder-page { color: var(--text-secondary); }
+.placeholder-page h2 { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+
+.help-intro-card {
+  display: flex;
+  gap: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.help-icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.help-lead {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.help-text {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.help-list {
+  display: grid;
+  gap: 14px;
+}
+
+.help-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.help-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.help-card p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ─── Loading & Error States ─── */
+.loading-container, .error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100vh;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.loading-container p, .error-container p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.error-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* ─── Responsive Utilities ─── */
+@media (max-width: 900px) {
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root { --sidebar-w: 200px; }
+  .content-area { padding: 16px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .table-wrap { overflow-x: auto; }
+  .ticket-table { min-width: 700px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .filter-bar { flex-direction: column; }
+  .filter-select, .search-wrap { width: 100%; }
+}
