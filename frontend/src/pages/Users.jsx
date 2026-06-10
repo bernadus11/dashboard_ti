@@ -346,7 +346,7 @@ export default function Users() {
       </div>
 
       {/* Stats */}
-      <div style={styles.statsGrid}>
+      <div style={styles.statsGrid} className="users-stats-grid">
         <StatCard
           icon="👥"
           label="Total Users"
@@ -388,8 +388,8 @@ export default function Users() {
           </span>
         </div>
 
-        {/* Table head */}
-        <div style={styles.thead}>
+        {/* Table head — hidden on mobile via CSS */}
+        <div style={styles.thead} className="users-table-head">
           <div style={styles.th}></div>
           <div style={styles.th}>Email</div>
           <div style={styles.th}>Joined</div>
@@ -419,6 +419,7 @@ export default function Users() {
                   ...(isLast ? styles.rowLast : {}),
                   background: isHovered ? '#f8fafc' : '#ffffff',
                 }}
+                className="users-table-row"
                 onMouseEnter={() => setHoveredId(user.id)}
                 onMouseLeave={() => setHoveredId(null)}
               >

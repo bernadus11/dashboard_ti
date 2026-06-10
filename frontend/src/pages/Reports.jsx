@@ -205,7 +205,8 @@ export default function Reports() {
       </div>
 
       {/* ── Stat cards row ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '14px', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '14px', marginBottom: '1.5rem' }}
+           className="reports-stat-grid">
         <StatCard icon="🎫" label="Total tickets"   value={totalTickets} sub="All time"                  accent="#3b82f6" />
         <StatCard icon="🔓" label="Open / in progress" value={openTickets}  sub="Needs action"           accent="#f59e0b" />
         <StatCard icon="✅" label="Resolved"         value={resolvedTickets} sub="Completed tickets"     accent="#22c55e" />
@@ -221,7 +222,8 @@ export default function Reports() {
       ) : (
         <>
           {/* ── Row: Category summary + Category donut ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 260px', gap: '14px', marginBottom: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 260px', gap: '14px', marginBottom: '14px' }}
+               className="reports-chart-row">
 
             {/* Category volume compact list */}
             <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.1rem' }}>
@@ -270,7 +272,8 @@ export default function Reports() {
           </div>
 
           {/* ── Row: Priority bar chart + Priority donut ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 260px', gap: '14px', marginBottom: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 260px', gap: '14px', marginBottom: '14px' }}
+               className="reports-chart-row">
 
             {/* Priority volume compact list */}
             <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.1rem' }}>
@@ -322,7 +325,7 @@ export default function Reports() {
           </div>
 
           {/* ── Summary table ── */}
-          <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '14px', overflow: 'hidden' }}>
+          <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '14px', overflow: 'hidden' }} className="reports-summary-table">
             <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid #f1f5f9' }}>
               <h3 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a', margin: '0 0 2px' }}>Category summary</h3>
               <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: 0 }}>Full breakdown with progress indicators</p>

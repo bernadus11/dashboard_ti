@@ -274,3 +274,78 @@
   color: #1d4ed8;
   text-decoration: underline;
 }
+/* ============================================================
+   Responsive Design
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .auth-headline {
+    font-size: 28px;
+  }
+
+  .auth-card {
+    padding: 32px;
+  }
+
+  .auth-left-content {
+    max-width: 380px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .auth-page {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  /* Sembunyikan panel kiri */
+  .auth-left {
+    display: none;
+  }
+
+  .auth-right {
+    flex: none;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .auth-card {
+    max-width: 100%;
+    padding: 28px 24px;
+  }
+
+  .auth-card-header h2 {
+    font-size: 22px;
+  }
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+  .auth-right {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 24px 18px;
+    border-radius: 10px;
+  }
+
+  .auth-card-header h2 {
+    font-size: 20px;
+  }
+
+  .auth-card-header p {
+    font-size: 13px;
+  }
+
+  .auth-input-wrap input {
+    font-size: 16px; /* mencegah zoom otomatis Safari */
+  }
+
+  .auth-submit {
+    width: 100%;
+  }
+}

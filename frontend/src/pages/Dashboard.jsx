@@ -166,14 +166,14 @@ export default function Dashboard({ addNotification }) {
                 <tr><td colSpan={8} className="empty-row">No tickets found. Try adjusting your filters.</td></tr>
               ) : paginated.map(ticket => (
                 <tr key={ticket.id}>
-                  <td className="ticket-id">#{ticket.ticket_number}</td>
-                  <td className="ticket-title">{ticket.title}</td>
-                  <td><CategoryBadge category={ticket.category} /></td>
-                  <td><PriorityBadge priority={ticket.priority} /></td>
-                  <td><StatusBadge status={ticket.status} /></td>
-                  <td>{ticket.assigned_to}</td>
-                  <td className="date-cell">{format(new Date(ticket.created_at), 'MMM dd, yyyy hh:mm a')}</td>
-                  <td>
+                  <td className="ticket-id" data-label="ID">#{ticket.ticket_number}</td>
+                  <td className="ticket-title" data-label="Title">{ticket.title}</td>
+                  <td data-label="Category"><CategoryBadge category={ticket.category} /></td>
+                  <td data-label="Priority"><PriorityBadge priority={ticket.priority} /></td>
+                  <td data-label="Status"><StatusBadge status={ticket.status} /></td>
+                  <td data-label="Assigned To">{ticket.assigned_to}</td>
+                  <td className="date-cell" data-label="Created">{format(new Date(ticket.created_at), 'MMM dd, yyyy hh:mm a')}</td>
+                  <td data-label="Actions">
                     <div className="action-btns">
                       <button className="act-btn view-btn" title="View" onClick={() => setViewTicket(ticket)}><Eye size={15} /></button>
                       <button className="act-btn edit-btn" title="Edit" onClick={() => openEdit(ticket)}><Pencil size={15} /></button>

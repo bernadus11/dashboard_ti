@@ -194,7 +194,7 @@ export default function Tickets() {
       <p style={S.pageSub}>A fresh ticket board with quick access to status and priority.</p>
 
       {/* Stat strip */}
-      <div style={S.statStrip}>
+      <div style={S.statStrip} className="tickets-stat-strip">
         <StatCard label="Total tickets"   value={summary.total}  emoji="🎫" accentColor="#3b82f6" />
         <StatCard label="Open"            value={summary.open}   emoji="🔓" accentColor="#f59e0b" />
         <StatCard label="In progress"     value={summary.inProg} emoji="⚙️" accentColor="#8b5cf6" />
@@ -202,7 +202,7 @@ export default function Tickets() {
       </div>
 
       {/* Filter bar */}
-      <div style={S.filterBar}>
+      <div style={S.filterBar} className="tickets-filter-bar">
         <div style={S.searchWrap}>
           <Search size={14} color="#94a3b8" />
           <input
@@ -229,7 +229,7 @@ export default function Tickets() {
       </div>
 
       {/* Grid */}
-      <div style={S.grid}>
+      <div style={S.grid} className="tickets-cards-grid">
         {loading ? (
           <div style={S.stateBox}>Loading tickets…</div>
         ) : error ? (

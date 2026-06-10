@@ -92,17 +92,119 @@
   }
 }
 
-@media (max-width: 768px) {
-  :root { --sidebar-w: 200px; }
-  .content-area { padding: 16px; }
+/* Desktop medium (768px–1024px): sidebar tetap ada, hanya layout menyesuaikan */
+@media (max-width: 1024px) and (min-width: 768px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
-  .table-wrap { overflow-x: auto; }
-  .ticket-table { min-width: 700px; }
-  .form-row { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 480px) {
-  .stat-grid { grid-template-columns: 1fr; }
-  .filter-bar { flex-direction: column; }
-  .filter-select, .search-wrap { width: 100%; }
+/* ============================================================
+   MOBILE RESPONSIVE – Utilities & Help Page
+   ============================================================ */
+@media (max-width: 767px) {
+
+  .help-intro-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .help-icon-wrap {
+    width: 44px;
+    height: 44px;
+  }
+
+  .help-card {
+    padding: 16px;
+  }
+
+  /* Reports page: stat grid 2 kolom di mobile */
+  .reports-stat-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  /* Reports chart rows: 1 kolom */
+  .reports-chart-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Users page: stats grid 1 kolom */
+  .users-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Tickets page stat strip: 2 kolom */
+  .tickets-stat-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Reports summary table: cukup sembunyikan kolom Progress di mobile */
+  .reports-summary-table {
+    overflow-x: visible !important;
+  }
+
+  /* Sembunyikan header dan cell kolom Progress (kolom ke-4) */
+  .reports-summary-table thead th:last-child,
+  .reports-summary-table tbody td:last-child {
+    display: none !important;
+  }
+
+  /* Padding lebih kecil agar 3 kolom muat */
+  .reports-summary-table th,
+  .reports-summary-table td {
+    padding: 10px 10px !important;
+  }
+
+  /* Users table: card mode di mobile */
+  .users-table-head {
+    display: none !important;
+  }
+
+  .users-table-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 12px 14px !important;
+    grid-template-columns: unset !important;
+  }
+
+  /* Avatar di mobile: selalu di kiri */
+  .users-table-row > div:first-child {
+    flex-shrink: 0;
+  }
+
+  /* Email & info: ambil sisa ruang */
+  .users-table-row > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Email text overflow */
+  .users-table-row > div:nth-child(2) span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 180px;
+    font-size: 0.78rem !important;
+  }
+
+  /* Date & badge: pindah ke baris baru */
+  .users-table-row > div:nth-child(3),
+  .users-table-row > div:nth-child(4) {
+    font-size: 0.72rem !important;
+  }
+
+  /* Tickets grid: 1 kolom di mobile */
+  .tickets-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Tickets page: filter bar di mobile full width */
+  .tickets-filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
 }

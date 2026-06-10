@@ -19,8 +19,24 @@ const Placeholder = ({ title }) => (
 );
 
 function Layout({ onLogout, notifications, addNotification }) {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const isMobile = () => window.innerWidth < 768;
+  const [sidebarOpen, setSidebarOpen] = useState(!isMobile());
   const location = useLocation();
+
+  // Tutup sidebar saat navigasi di mobile
+  React.useEffect(() => {
+    if (isMobile()) setSidebarOpen(false);
+  }, [location.pathname]);
+
+  // Saat resize, sesuaikan state sidebar
+  React.useEffect(() => {
+    const handleResize = () => {
+      if (!isMobile()) setSidebarOpen(true);
+      else setSidebarOpen(false);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const pageTitles = {
     '/': 'Dashboard',
@@ -32,7 +48,11 @@ function Layout({ onLogout, notifications, addNotification }) {
 
   return (
     <div className={`app-shell ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
-      <Sidebar onLogout={onLogout} />
+      {/* Overlay backdrop untuk mobile */}
+      {sidebarOpen && (
+        <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />
+      )}
+      <Sidebar onLogout={onLogout} onClose={() => setSidebarOpen(false)} />
       <div className="main-area">
         <Header
           title={pageTitles[location.pathname] || 'Dashboard'}

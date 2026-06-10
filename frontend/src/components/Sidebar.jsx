@@ -12,7 +12,7 @@ const navItems = [
   { to: '/help', icon: HelpCircle, label: 'Help / FAQ' },
 ];
 
-export default function Sidebar({ onLogout }) {
+export default function Sidebar({ onLogout, onClose }) {
   const handleLogout = async () => {
     if (onLogout) {
       await onLogout();
@@ -32,6 +32,10 @@ export default function Sidebar({ onLogout }) {
             to={to}
             end={to === '/'}
             className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+            onClick={() => {
+              // Tutup sidebar di mobile saat item diklik
+              if (window.innerWidth < 768 && onClose) onClose();
+            }}
           >
             <Icon size={18} />
             <span>{label}</span>

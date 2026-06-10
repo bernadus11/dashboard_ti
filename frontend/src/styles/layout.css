@@ -19,6 +19,11 @@
 .app-shell.sidebar-closed .main-area { margin-left: 0; }
 .app-shell.sidebar-closed .sidebar { transform: translateX(-100%); }
 
+/* ─── Sidebar Overlay (mobile backdrop) ─── */
+.sidebar-overlay {
+  display: none;
+}
+
 /* ─── Sidebar ─── */
 .sidebar {
   position: fixed;
@@ -27,7 +32,7 @@
   background: var(--bg-sidebar);
   display: flex;
   flex-direction: column;
-  z-index: 100;
+  z-index: 200;
   transition: transform 0.25s;
 }
 
@@ -152,3 +157,75 @@
 
 .welcome-title { font-size: 20px; font-weight: 700; }
 .welcome-sub { color: var(--text-secondary); font-size: 13.5px; margin-top: 3px; }
+
+/* ============================================================
+   MOBILE RESPONSIVE (max-width: 767px)
+   ============================================================ */
+@media (max-width: 767px) {
+
+  /* App shell: main area tidak pakai margin-left di mobile */
+  .app-shell .main-area {
+    margin-left: 0 !important;
+  }
+
+  /* Sidebar: defaultnya tersembunyi, muncul saat open */
+  .app-shell.sidebar-open .sidebar {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .app-shell.sidebar-closed .sidebar {
+    transform: translateX(-100%);
+  }
+
+  /* Overlay backdrop */
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 150;
+  }
+
+  /* Topbar */
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .page-title {
+    font-size: 15px;
+  }
+
+  /* Sembunyikan label user chip di mobile, hanya tampilkan avatar */
+  .user-chip span:not(.user-avatar),
+  .user-chip .chevron {
+    display: none;
+  }
+
+  .user-chip {
+    padding: 4px 6px;
+  }
+
+  /* Content area lebih kecil padding-nya */
+  .content-area {
+    padding: 14px;
+  }
+
+  /* Page header row di mobile: stack vertical */
+  .page-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .welcome-title { font-size: 17px; }
+  .welcome-sub { font-size: 12.5px; }
+
+  /* Btn primary full width di mobile */
+  .page-header-row .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -228,3 +228,83 @@
   color: var(--text-secondary);
   font-size: 13px;
 }
+
+/* ============================================================
+   MOBILE RESPONSIVE – Tables & Data
+   ============================================================ */
+@media (max-width: 767px) {
+
+  /* ─── Dashboard ticket table: card layout di mobile ─── */
+  .table-wrap {
+    border-radius: 10px;
+  }
+
+  .ticket-table thead {
+    display: none; /* sembunyikan header tabel */
+  }
+
+  .ticket-table,
+  .ticket-table tbody,
+  .ticket-table tr,
+  .ticket-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ticket-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    position: relative;
+  }
+
+  .ticket-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .ticket-table td {
+    padding: 3px 0;
+    border-bottom: none;
+    font-size: 13px;
+  }
+
+  /* Label pseudo-element untuk setiap cell */
+  .ticket-table td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  /* Action buttons di mobile */
+  .ticket-table td:last-child {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .action-btns {
+    gap: 8px;
+  }
+
+  .act-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Pagination di mobile */
+  .pagination {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .pag-controls {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
